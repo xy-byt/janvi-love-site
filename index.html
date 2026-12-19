@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>www.janvi.com — Made Just for Janvi</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5c8a'/%3E%3Cpath d='M32 49s-15-9.4-19.5-18.3C9.6 24.9 13 18 19.6 18c4 0 7.2 2.2 8.9 5.2h7C37.2 20.2 40.4 18 44.4 18 51 18 54.4 24.9 51.5 30.7 47 39.6 32 49 32 49z' fill='%23fff'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="heartsCanvas" aria-hidden="true"></canvas>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Cute Browser-Style Header with www.janvi.com Branding -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="window-dots" aria-hidden="true">
+        <span class="dot dot-pink"></span>
+        <span class="dot dot-peach"></span>
+        <span class="dot dot-mint"></span>
+      </div>
+
+      <div class="address-pill" title="Custom branded edition for Janvi">
+        <svg class="lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 20.5s-7-4.4-9-8.8C1.5 8.5 3.6 5 7 5c2 0 3.6 1 5 2.7C13.4 6 15 5 17 5c3.4 0 5.5 3.5 4 6.7-2 4.4-9 8.8-9 8.8z"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="domain-text">https://www.janvi.com</span>
+        <span class="live-badge">LIVE</span>
+      </div>
+
+      <button
+        type="button"
+        id="openCustomizeBtn"
+        class="btn btn-soft btn-sm"
+        aria-haspopup="dialog"
+      >
+        <span>Customize</span>
+        <span aria-hidden="true">✏️</span>
+      </button>
+    </div>
+
+    <nav class="quick-nav" aria-label="Page sections">
+      <a href="#confession" class="nav-pill">Confession 💕</a>
+      <a href="#letter" class="nav-pill">Secret Letter 💌</a>
+      <a href="#reasons" class="nav-pill">Why <span data-recipient>Janvi</span>? ✨</a>
+      <a href="#lovemeter" class="nav-pill">Love Meter 💘</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Confession Section -->
+    <section id="confession" class="card hero-card">
+      <div class="eyebrow-pill">
+        <span>✨ Exclusively crafted for <strong data-recipient>Janvi</strong></span>
+      </div>
+
+      <h1 class="hero-title">
+        Hey <span class="gradient-name" data-recipient>Janvi</span>, I built a tiny corner of the internet just for you
+      </h1>
+
+      <p id="heroSubtitle" class="hero-subtitle">
+        Warning: high levels of butterflies, mild teasing, and genuine smiles ahead.
+      </p>
+
+      <div class="sender-chip">
+        <span>From:</span>
+        <strong id="heroSender">Someone who smiles because of you</strong>
+      </div>
+
+      <!-- Confession Interactive Box -->
+      <div id="confessionBox" class="confession-box">
+        <div class="mascot-wrap" aria-hidden="true">
+          <svg class="cute-heart-svg" viewBox="0 0 120 100" fill="none">
+            <defs>
+              <linearGradient id="heartGrad" x1="0" y1="0" x2="120" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff6b9d" />
+                <stop offset="100%" stop-color="#ff3d77" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M60 88S16 60 11 35C7.5 18 20 8 34 8c9.8 0 18.2 5.4 26 14.5C67.8 13.4 76.2 8 86 8c14 0 26.5 10 23 27-5 25-49 53-49 53z"
+              fill="url(#heartGrad)"
+            />
+            <!-- Cute eyes & blush -->
+            <circle cx="43" cy="40" r="4" fill="#3a1626" />
+            <circle cx="77" cy="40" r="4" fill="#3a1626" />
+            <circle cx="44.5" cy="38.5" r="1.4" fill="#ffffff" />
+            <circle cx="78.5" cy="38.5" r="1.4" fill="#ffffff" />
+            <ellipse cx="34" cy="47" rx="5.5" ry="3" fill="#ffb3c9" opacity="0.8" />
+            <ellipse cx="86" cy="47" rx="5.5" ry="3" fill="#ffb3c9" opacity="0.8" />
+            <path d="M53 47c2.2 3.5 11.8 3.5 14 0" stroke="#3a1626" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 id="confessionQuestion" class="confession-question">
+          Janvi, will you go on a cute date with me &amp; let me make you smile?
+        </h2>
+
+        <p id="teaseStatus" class="tease-status" aria-live="polite">
+          (Psst... choose wisely, one of these buttons is super shy 👀)
+        </p>
+
+        <div id="dodgeCounterBadge" class="dodge-badge hidden" aria-live="polite"></div>
+
+        <div id="buttonArena" class="button-arena">
+          <button type="button" id="yesBtn" class="btn btn-yes">
+            Yes, obviously! 💖
+          </button>
+          <button type="button" id="noBtn" class="btn btn-no">
+            No way 🙈
+          </button>
+        </div>
+      </div>
+
+      <!-- Celebration State (Revealed when Yes is clicked) -->
+      <div id="celebrationBox" class="celebration-box hidden" aria-live="polite">
+        <div class="celebration-burst">🎉💖✨</div>
+        <h2 class="celebration-title">
+          Yay!! <span data-recipient>Janvi</span> said YES!! 🥳💕
+        </h2>
+        <p class="celebration-text">
+          Best decision of the day! Pick your favorite first-date vibe below to lock in your official VIP date pass:
+        </p>
+
+        <div class="date-options" role="group" aria-label="Pick a date vibe">
+          <button type="button" class="date-chip" data-date="🍦 Ice Cream & Long Walk">🍦 Ice Cream Walk</button>
+          <button type="button" class="date-chip" data-date="☕ Cozy Coffee & Deep Talks">☕ Cozy Coffee</button>
+          <button type="button" class="date-chip" data-date="🌅 Sunset View & Street Food">🌅 Sunset &amp; Snacks</button>
+          <button type="button" class="date-chip" data-date="🎬 Movie Night & Popcorn">🎬 Movie Night</button>
+        </div>
+
+        <div id="dateTicket" class="date-ticket">
+          <div class="ticket-header">
+            <span>OFFICIAL CRUSH PASS</span>
+            <span>www.janvi.com</span>
+          </div>
+          <div class="ticket-body">
+            <div>
+              <small>VIP Guest</small>
+              <strong data-recipient>Janvi</strong>
+            </div>
+            <div>
+              <small>Selected Vibe</small>
+              <strong id="selectedDateLabel">🍦 Ice Cream &amp; Long Walk</strong>
+            </div>
+            <div>
+              <small>Valid</small>
+              <strong>Whenever you smile 💫</strong>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="replayConfessionBtn" class="btn btn-soft">
+          Play the Question Again ↺
+        </button>
+      </div>
+    </section>
+
+    <!-- Secret Love Letter Envelope Section -->
+    <section id="letter" class="card letter-section">
+      <div class="section-head">
+        <span class="section-tag">💌 Secret Note</span>
+        <h2>An Envelope With Your Name On It</h2>
+        <p class="section-sub">Tap the wax seal to open what I've been meaning to tell you.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <div id="envelopeCard" class="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open secret love letter">
+          <div class="envelope-back"></div>
+          <article class="letter-paper" id="letterPaper">
+            <p class="letter-greeting">Dear <span data-recipient>Janvi</span>,</p>
+            <p id="letterBody" class="letter-body">
+              I don't know how you do it, but somehow a normal day feels ten times brighter the moment you show up or send a message. I love the way you laugh, the little details you notice, and how easy it feels just being around you. Even if this website is a little cheesy, every single word is real.
+            </p>
+            <p class="letter-closing">
+              Always rooting for your smile,<br />
+              <strong id="letterSender">Someone who smiles because of you</strong> 💕
+            </p>
+          </article>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">❤️</div>
+          <div class="envelope-label">To: <span data-recipient>Janvi</span> ✨</div>
+        </div>
+      </div>
+
+      <div class="letter-actions">
+        <button type="button" id="toggleEnvelopeBtn" class="btn btn-primary">
+          Open Letter 💌
+        </button>
+        <button type="button" id="editLetterShortcut" class="btn btn-soft">
+          Personalize Message ✏️
+        </button>
+      </div>
+    </section>
+
+    <!-- Flip Cards Section -->
+    <section id="reasons" class="card reasons-section">
+      <div class="section-head">
+        <span class="section-tag">✨ Little Things</span>
+        <h2>6 Reasons <span data-recipient>Janvi</span> Is Unforgettable</h2>
+        <p class="section-sub">Tap any card to flip and reveal a compliment.</p>
+      </div>
+
+      <div id="flipGrid" class="flip-grid">
+        <button type="button" class="flip-card" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <span class="flip-num">01</span>
+              <span class="flip-emoji">😊</span>
+              <span class="flip-hint">Tap to reveal</span>
+            </span>
+            <span class="flip-back">
+              <strong>That Smile</strong>
+              <span>Honestly, your smile fixes bad moods faster than coffee ever could.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip-card" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <span class="flip-num">02</span>
+              <span class="flip-emoji">💬</span>
+              <span class="flip-hint">Tap to reveal</span>
+            </span>
+            <span class="flip-back">
+              <strong>Your Texts</strong>
+              <span>One notification from you instantly turns into a goofy grin on my face.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip-card" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <span class="flip-num">03</span>
+              <span class="flip-emoji">🌟</span>
+              <span class="flip-hint">Tap to reveal</span>
+            </span>
+            <span class="flip-back">
+              <strong>Effortless Glow</strong>
+              <span>You don't even have to try—you make every ordinary moment feel special.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip-card" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <span class="flip-num">04</span>
+              <span class="flip-emoji">😂</span>
+              <span class="flip-hint">Tap to reveal</span>
+            </span>
+            <span class="flip-back">
+              <strong>Your Laugh</strong>
+              <span>10/10 contagious. If there were an award for best laugh, you'd sweep it.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip-card" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <span class="flip-num">05</span>
+              <span class="flip-emoji">🌷</span>
+              <span class="flip-hint">Tap to reveal</span>
+            </span>
+            <span class="flip-back">
+              <strong>Sweet Kindness</strong>
+              <span>You care about little things in a way that's genuinely rare and adorable.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip-card" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front">
+              <span class="flip-num">06</span>
+              <span class="flip-emoji">💫</span>
+              <span class="flip-hint">Tap to reveal</span>
+            </span>
+            <span class="flip-back">
+              <strong>Just Being You</strong>
+              <span>No filter, no pretending—just you is my favorite vibe on earth.</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="reasons-actions">
+        <button type="button" id="flipAllBtn" class="btn btn-soft">Reveal All Cards ✨</button>
+      </div>
+    </section>
+
+    <!-- Love Meter & Playful Crush Compatibility Quiz -->
+    <section id="lovemeter" class="card meter-section">
+      <div class="section-head">
+        <span class="section-tag">💘 Totally Scientific</span>
+        <h2><span data-recipient>Janvi</span> Love-O-Meter &amp; Vibe Quiz</h2>
+        <p class="section-sub">Answer 3 quick questions, then run the super-accurate crush scanner.</p>
+      </div>
+
+      <div class="quiz-list">
+        <div class="quiz-item" data-quiz="0">
+          <p class="quiz-q">1. When <span data-recipient>Janvi</span> enters the room, what happens to the mood?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" data-reply="Fact checked: 100% accurate ✨">Instant upgrade 📈</button>
+            <button type="button" class="quiz-btn" data-reply="Butterfly population triples immediately 🦋">Butterflies everywhere 🦋</button>
+            <button type="button" class="quiz-btn" data-reply="Both, honestly! 💖">Main character energy 🌟</button>
+          </div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item" data-quiz="1">
+          <p class="quiz-q">2. How long does it take to miss <span data-recipient>Janvi</span> after saying bye?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" data-reply="Way too relatable 😅">Literally 5 minutes ⏱️</button>
+            <button type="button" class="quiz-btn" data-reply="Same! Already checking the phone 📱">Right at the door 🚪</button>
+            <button type="button" class="quiz-btn" data-reply="Best excuse to plan the next hangout 💕">Until the next text 💌</button>
+          </div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item" data-quiz="2">
+          <p class="quiz-q">3. Should <span data-recipient>Janvi</span> accept extra cute compliments today?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-btn" data-reply="Smart choice! Sending unlimited hugs 🤗">Yes, unlimited supply 💖</button>
+            <button type="button" class="quiz-btn" data-reply="Even shy Janvi gets double compliments 😊">Maybe (blushing) 🙈</button>
+            <button type="button" class="quiz-btn" data-reply="Bonus unlocked: ice cream owes you too 🍦">Only with snacks 🍫</button>
+          </div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="scanner-box">
+        <div class="meter-header">
+          <span>Crush Compatibility Index</span>
+          <strong id="meterPercent">0%</strong>
+        </div>
+        <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meterTrack">
+          <div id="meterFill" class="meter-fill"></div>
+        </div>
+        <p id="meterVerdict" class="meter-verdict">
+          Tap the button below to measure the magic between <span data-recipient>Janvi</span> &amp; <span id="meterSender">me</span>!
+        </p>
+        <button type="button" id="scanLoveBtn" class="btn btn-primary">
+          Scan Compatibility 💘
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <strong>www.janvi.com</strong> • Built with smiles &amp; butterflies for <span data-recipient>Janvi</span> 💖
+    </p>
+    <p class="footer-note">
+      Special edition • Customize names &amp; notes anytime with the <strong>Customize</strong> button
+    </p>
+  </footer>
+
+  <!-- In-Page Customizer Modal (Replaces prompt/alert cleanly) -->
+  <div id="customizeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">Personalize for <span data-recipient>Janvi</span> ✏️</h2>
+        <button type="button" id="closeModalBtn" class="icon-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="customizeForm" class="customize-form">
+        <label>
+          <span>Crush's Name</span>
+          <input type="text" id="inputRecipient" maxlength="30" placeholder="Janvi" required />
+        </label>
+
+        <label>
+          <span>Your Name / Signature</span>
+          <input type="text" id="inputSender" maxlength="45" placeholder="Someone who smiles because of you" required />
+        </label>
+
+        <label>
+          <span>Confession Question</span>
+          <input type="text" id="inputQuestion" maxlength="120" required />
+        </label>
+
+        <label>
+          <span>Secret Love Letter Message</span>
+          <textarea id="inputLetter" rows="4" maxlength="500" required></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Save Changes 💖</button>
+          <button type="button" id="copyShareLinkBtn" class="btn btn-soft">Copy Share Link 🔗</button>
+          <button type="button" id="resetDefaultsBtn" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
